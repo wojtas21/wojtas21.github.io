@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8. Selektory atrybutów — Notatka 41</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script src="../assets/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Notatka 41</h1>
+          <button class="btn mobile-toggle" data-nav-toggle aria-expanded="false">
+            Menu
+          </button>
+        </div>
+
+        <nav class="nav" data-nav data-open="false" aria-label="Nawigacja">
+          <a href="../index.html">Start</a>
+          <div class="small">Przykłady z pliku</div>
+          <a href="./01-wartosci-jednostki.html">1. Wartości i jednostki</a>
+          <a href="./02-kolory.html">2. Kolory</a>
+          <a href="./03-selektor-uniwersalny.html">3. Selektor uniwersalny</a>
+          <a href="./04-selektor-potomka.html">4. Selektor potomka</a>
+          <a href="./05-selektor-dziecka.html">5. Selektor dziecka</a>
+          <a href="./06-sasiadujacy-brat.html">6. Sąsiadujący brat</a>
+          <a href="./07-bracia.html">7. Bracia</a>
+          <a href="./08-atrybuty.html" aria-current="page">8. Selektory atrybutów</a>
+          <a href="./09-tabele.html">9. Tabele</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h2 class="title">8. Selektory atrybutów</h2>
+              <p class="subtitle">
+                Selektory atrybutów pozwalają wybierać elementy po tym, czy mają atrybut, albo jaką ma wartość.
+              </p>
+            </div>
+            <span class="pill">CSS — selektory</span>
+          </div>
+
+          <div class="grid">
+            <section class="card">
+              <header class="card-header">
+                <h2>Notatka</h2>
+              </header>
+              <div class="card-body note">
+                <pre>Postać selektora atrybutu:
+selektor[atrybut="wartość atrybutu"] { właściwość: wartość; }
+p[id="żółty"] { font-size: 16pt; color: red; }
+
+Prosty selektor atrybutu:
+selektor[atrybut] { właściwość: wartość; }
+lub
+[atrybut] { właściwość: wartość; }
+
+Przykład z notatki:
+p[id] { font-size: 14pt; color: green; }
+
+Selektor atrybutu zawierającego określony wyraz:
+selektor[atrybut~="wyraz"] { właściwość: wartość; }
+lub
+[atrybut~="wyraz"] { właściwość: wartość; }
+
+Przykład z notatki:
+p[title~="jest"] { font-size: 14pt; color: green; }</pre>
+                <p>
+                  <code>[atrybut]</code> wybiera elementy, które mają dany atrybut, a <code>[atrybut="wartość"]</code> tylko te z konkretną wartością.
+                  Operator <code>~=</code> dopasowuje „całe słowa” rozdzielone spacją w wartości atrybutu (np. <code>title="To jest moj styl"</code> zawiera słowo <code>jest</code> i <code>styl</code>).
+                </p>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="Podgląd przykładu" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selektory atrybutów — przykład</title>
+    <style>
+      body { background-color: #c0c0c0; font-family: Arial, sans-serif; padding: 16px; }
+      .panel { background: rgba(255,255,255,.92); border-radius: 12px; padding: 14px; border: 1px solid rgba(0,0,0,.12); }
+      p { margin: 10px 0 0; }
+      code { font-family: "Courier New", monospace; background: #f3f4f6; padding: 1px 6px; border-radius: 8px; }
+
+      /* Prosty selektor atrybutu (z notatki): */
+      p[id] { font-size: 14pt; color: green; }
+
+      /* Atrybut o określonej wartości (z notatki): */
+      p[id="żółty"] { font-size: 16pt; color: red; font-weight: 700; }
+
+      /* ~= dopasowuje "wyraz" jako osobne słowo w wartości atrybutu (z notatki): */
+      p[title~="jest"] { text-decoration: underline; text-decoration-thickness: 2px; }
+      p[title~="styl"] { background: rgba(14,165,233,.12); border-radius: 10px; padding: 6px 10px; }
+      .muted { color: #374151; }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <p id="center">Wybieramy się w podróż dookoła świata.</p>
+      <p id="left">Będziemy odwiedzali po kolei wszystkie kontynenty.</p>
+      <p id="żółty">Ten akapit ma <code>id="żółty"</code>, więc jest czerwony i większy.</p>
+      <p title="To jest moj styl">Ten akapit ma <code>title="To jest moj styl"</code> (zawiera słowa: „jest”, „styl”).</p>
+      <p title="Uwaga na style">Ten akapit ma <code>title="Uwaga na style"</code> (nie zawiera słowa „jest”, a „style” to nie to samo co „styl”).</p>
+      <p title="To jest moj akapit">Ten akapit ma <code>title="To jest moj akapit"</code> (zawiera słowo „jest”, ale nie „styl”).</p>
+      <p class="muted">Ten akapit nie ma ani <code>id</code>, ani <code>title</code>, więc nie pasuje do selektorów atrybutów.</p>
+    </div>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+

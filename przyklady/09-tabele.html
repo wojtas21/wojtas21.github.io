@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9. Tabele — Notatka 41</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script src="../assets/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Notatka 41</h1>
+          <button class="btn mobile-toggle" data-nav-toggle aria-expanded="false">
+            Menu
+          </button>
+        </div>
+
+        <nav class="nav" data-nav data-open="false" aria-label="Nawigacja">
+          <a href="../index.html">Start</a>
+          <div class="small">Przykłady</div>
+          <a href="./01-wartosci-jednostki.html">1. Wartości i jednostki</a>
+          <a href="./02-kolory.html">2. Kolory</a>
+          <a href="./03-selektor-uniwersalny.html">3. Selektor uniwersalny</a>
+          <a href="./04-selektor-potomka.html">4. Selektor potomka</a>
+          <a href="./05-selektor-dziecka.html">5. Selektor dziecka</a>
+          <a href="./06-sasiadujacy-brat.html">6. Sąsiadujący brat</a>
+          <a href="./07-bracia.html">7. Bracia</a>
+          <a href="./08-atrybuty.html">8. Selektory atrybutów</a>
+          <a href="./09-tabele.html" aria-current="page">9. Tabele</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h2 class="title">Temat: Tabele</h2>
+              <p class="subtitle">
+                Podpis (<code>caption-side</code>), obramowanie (<code>border</code>, <code>border-collapse</code>,
+                <code>empty-cells</code>), rozmieszczenie (<code>table-layout</code>), odstępy (<code>border-spacing</code>),
+                szerokość i wysokość (<code>width</code>, <code>height</code>).
+              </p>
+            </div>
+            <span class="pill">CSS — tabele</span>
+          </div>
+
+          <div class="grid">
+            <section class="card">
+              <header class="card-header">
+                <h2>Zagadnienia</h2>
+              </header>
+              <div class="card-body note">
+                <ol>
+                  <li>Podpis</li>
+                  <li>Obramowanie</li>
+                  <li>Rozmieszczenie</li>
+                  <li>Odstępy między komórkami</li>
+                  <li>Szerokość i wysokość tabeli</li>
+                </ol>
+              </div>
+            </section>
+
+            <!-- 1. Podpis -->
+            <section class="card">
+              <header class="card-header">
+                <h2>1. Podpis</h2>
+              </header>
+              <div class="card-body note">
+                <p>
+                  Właściwość <code>caption-side</code> określa położenie podpisu dodanego do tabeli elementem
+                  <code>&lt;caption&gt;</code>.
+                </p>
+                <pre>selektor { caption-side: ustawienie; }</pre>
+                <p>Parametr <code>ustawienie</code> może przyjmować m.in. wartości:</p>
+                <ul>
+                  <li><code>top</code> — podpis nad tabelą</li>
+                  <li><code>bottom</code> — podpis pod tabelą</li>
+                  <li><code>left</code> — z lewej strony tabeli</li>
+                  <li><code>right</code> — z prawej strony tabeli</li>
+                </ul>
+                <p>
+                  W specyfikacji CSS najpowszechniej stosuje się <code>top</code> i <code>bottom</code>. Wartości
+                  <code>left</code> i <code>right</code> bywają omawiane w starszych podręcznikach; obsługa w przeglądarkach
+                  może być ograniczona — warto sprawdzić efekt w wybranej przeglądarce.
+                </p>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład: podpis</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu 1">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="Podpis tabeli" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>caption-side</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }
+      .wrap { max-width: 520px; margin: 0 auto; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      caption { font-weight: 700; padding: 8px; }
+      .t1 caption { caption-side: top; }
+      .t2 caption { caption-side: bottom; }
+      th, td { border: 1px solid #94a3b8; padding: 8px; text-align: left; }
+      th { background: #e2e8f0; }
+      h3 { margin: 18px 0 8px; font-size: 14px; color: #334155; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h3>caption-side: top</h3>
+      <table class="t1">
+        <caption>Podpis nad tabelą</caption>
+        <tr><th>Kolumna A</th><th>Kolumna B</th></tr>
+        <tr><td>1</td><td>2</td></tr>
+      </table>
+      <h3>caption-side: bottom</h3>
+      <table class="t2">
+        <caption>Podpis pod tabelą</caption>
+        <tr><th>Kolumna A</th><th>Kolumna B</th></tr>
+        <tr><td>3</td><td>4</td></tr>
+      </table>
+    </div>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+
+            <!-- 2. Obramowanie -->
+            <section class="card">
+              <header class="card-header">
+                <h2>2. Obramowanie</h2>
+              </header>
+              <div class="card-body note">
+                <p>Do definiowania krawędzi tabeli używa się właściwości <code>border</code>:</p>
+                <pre>selektor { border: wartość; }</pre>
+                <p>
+                  Przykład:
+                  <code>table, tr, td { border: 2px solid red; }</code>
+                </p>
+                <p>
+                  Właściwość <code>border-collapse</code> określa sposób obramowania komórek: możliwe jest jedna linia
+                  między sąsiadami albo osobne obramowanie każdej komórki.
+                </p>
+                <pre>selektor { border-collapse: model; }</pre>
+                <p>Wartości parametru <code>model</code>:</p>
+                <ul>
+                  <li><code>collapse</code> — pojedyncze obramowanie między komórkami</li>
+                  <li>
+                    <code>separate</code> — komórki są od siebie oddzielone (w materiałach często mylnie pisane jako
+                    „separate”; poprawna pisownia w CSS to <code>separate</code>)
+                  </li>
+                </ul>
+                <p>
+                  Przykład zapisu (uwaga na literówkę w niektórych notatkach: poprawna nazwa to
+                  <code>border-collapse</code>, nie „border-collaspe”):
+                  <code>table { border-collapse: separate; }</code>
+                </p>
+                <p>
+                  Obramowanie pustych komórek ustala się przez <code>empty-cells</code> (działa przy
+                  <code>border-collapse: separate</code>):
+                </p>
+                <pre>selektor { empty-cells: wartość; }</pre>
+                <ul>
+                  <li><code>show</code> — obramowanie wokół pustych komórek jest widoczne</li>
+                  <li><code>hide</code> — obramowanie wokół pustych komórek jest ukryte</li>
+                </ul>
+                <p>
+                  Do tabel oraz komórek można stosować typowe właściwości obramowania znane z modelu blokowego
+                  (<code>border-width</code>, <code>border-style</code>, <code>border-color</code> itd.).
+                </p>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład: obramowanie</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu 2">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="Obramowanie tabeli" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>border i border-collapse</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }
+      h3 { margin: 16px 0 8px; font-size: 14px; color: #334155; }
+      table, tr, td, th { border: 2px solid red; }
+      .c { border-collapse: collapse; width: 100%; background: #fff; }
+      .s { border-collapse: separate; border-spacing: 6px; width: 100%; background: #fff; }
+      td, th { padding: 8px; }
+      .tbl { border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; }
+      .tbl td { min-width: 60px; height: 36px; }
+      .show { empty-cells: show; }
+      .hide { empty-cells: hide; }
+    </style>
+  </head>
+  <body>
+    <h3>border-collapse: collapse</h3>
+    <table class="c">
+      <tr><th>A</th><th>B</th></tr>
+      <tr><td>1</td><td>2</td></tr>
+    </table>
+    <h3>border-collapse: separate</h3>
+    <table class="s">
+      <tr><th>A</th><th>B</th></tr>
+      <tr><td>1</td><td>2</td></tr>
+    </table>
+    <h3>empty-cells (tylko przy separate)</h3>
+    <p><strong>show</strong></p>
+    <table class="tbl show">
+      <tr><td>x</td><td></td></tr>
+      <tr><td></td><td>y</td></tr>
+    </table>
+    <p><strong>hide</strong></p>
+    <table class="tbl hide">
+      <tr><td>x</td><td></td></tr>
+      <tr><td></td><td>y</td></tr>
+    </table>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+
+            <!-- 3. Rozmieszczenie -->
+            <section class="card">
+              <header class="card-header">
+                <h2>3. Rozmieszczenie</h2>
+              </header>
+              <div class="card-body note">
+                <p>W celu rozplanowania tabeli na stronie używa się właściwości <code>table-layout</code>:</p>
+                <pre>selektor { table-layout: rozmieszczenie; }</pre>
+                <p>Wartości:</p>
+                <ul>
+                  <li>
+                    <code>auto</code> — szerokość tabeli ustawiana jest automatycznie i zależy od zawartości komórek
+                  </li>
+                  <li>
+                    <code>fixed</code> — szerokość wynika z zadeklarowanej szerokości komórek oraz szerokości całej tabeli;
+                    długi tekst może być obcinany lub zawijany zależnie od pozostałych stylów
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład: table-layout</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu 3">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="table-layout" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>table-layout</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }
+      h3 { margin: 16px 0 8px; font-size: 14px; color: #334155; }
+      table { width: 100%; border-collapse: collapse; background: #fff; table-layout: auto; }
+      .fixed { table-layout: fixed; }
+      th, td { border: 1px solid #94a3b8; padding: 8px; vertical-align: top; word-break: break-word; }
+      th { background: #e2e8f0; width: 30%; }
+    </style>
+  </head>
+  <body>
+    <h3>table-layout: auto</h3>
+    <table>
+      <tr><th>Krótka</th><td>Krótka treść.</td></tr>
+      <tr><th>Długa</th><td>Bardzo długi tekst w komórce może rozciągnąć układ w trybie auto.</td></tr>
+    </table>
+    <h3>table-layout: fixed (ta sama szerokość tabeli)</h3>
+    <table class="fixed">
+      <tr><th>Krótka</th><td>Krótka treść.</td></tr>
+      <tr><th>Długa</th><td>Bardzo długi tekst w komórce może rozciągnąć układ w trybie auto.</td></tr>
+    </table>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+
+            <!-- 4. Odstępy -->
+            <section class="card">
+              <header class="card-header">
+                <h2>4. Odstępy między komórkami</h2>
+              </header>
+              <div class="card-body note">
+                <p>
+                  Do definiowania odstępów między komórkami służy właściwość <code>border-spacing</code> (ma sens przy
+                  <code>border-collapse: separate</code>):
+                </p>
+                <pre>selektor { border-spacing: odstęp; }</pre>
+                <p>
+                  Odstęp to odległość zapisana w jednostkach długości. Można podać jedną wartość (wszystkie strony) albo
+                  dwie wartości rozdzielone spacją: poziomo i pionowo.
+                </p>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład: border-spacing</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu 4">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="border-spacing" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>border-spacing</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }
+      h3 { margin: 16px 0 8px; font-size: 14px; color: #334155; }
+      table {
+        border-collapse: separate;
+        border-spacing: 12px 8px;
+        width: 100%;
+        background: #e2e8f0;
+      }
+      td {
+        border: 1px solid #475569;
+        padding: 10px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>border-spacing: 12px 8px (poziomo pionowo)</h3>
+    <table>
+      <tr><td>A1</td><td>A2</td><td>A3</td></tr>
+      <tr><td>B1</td><td>B2</td><td>B3</td></tr>
+    </table>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+
+            <!-- 5. Szerokość i wysokość -->
+            <section class="card">
+              <header class="card-header">
+                <h2>5. Szerokość i wysokość tabeli</h2>
+              </header>
+              <div class="card-body note">
+                <p>
+                  Za pomocą właściwości <code>width</code> i <code>height</code> można zdefiniować szerokość i wysokość
+                  tabeli oraz komórek.
+                </p>
+                <pre>table { width: 100%; }
+th { height: 50px; }</pre>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład: width i height</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu 5">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="width height" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>width i height</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      th {
+        height: 50px;
+        background: #cbd5e1;
+        border: 1px solid #64748b;
+      }
+      td {
+        border: 1px solid #94a3b8;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tr><th>Nagłówek 1</th><th>Nagłówek 2</th></tr>
+      <tr><td>Dane</td><td>Dane</td></tr>
+    </table>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

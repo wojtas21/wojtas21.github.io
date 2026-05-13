@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5. Selektor dziecka — Notatka 41</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script src="../assets/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Notatka 41</h1>
+          <button class="btn mobile-toggle" data-nav-toggle aria-expanded="false">
+            Menu
+          </button>
+        </div>
+
+        <nav class="nav" data-nav data-open="false" aria-label="Nawigacja">
+          <a href="../index.html">Start</a>
+          <div class="small">Przykłady z pliku</div>
+          <a href="./01-wartosci-jednostki.html">1. Wartości i jednostki</a>
+          <a href="./02-kolory.html">2. Kolory</a>
+          <a href="./03-selektor-uniwersalny.html">3. Selektor uniwersalny</a>
+          <a href="./04-selektor-potomka.html">4. Selektor potomka</a>
+          <a href="./05-selektor-dziecka.html" aria-current="page">5. Selektor dziecka</a>
+          <a href="./06-sasiadujacy-brat.html">6. Sąsiadujący brat</a>
+          <a href="./07-bracia.html">7. Bracia</a>
+          <a href="./08-atrybuty.html">8. Selektory atrybutów</a>
+          <a href="./09-tabele.html">9. Tabele</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <h2 class="title">5. Selektor dziecka</h2>
+              <p class="subtitle">
+                Zapis <code>rodzic &gt; dziecko</code> wybiera tylko bezpośrednie dzieci (jeden poziom w dół).
+              </p>
+            </div>
+            <span class="pill">CSS — selektory</span>
+          </div>
+
+          <div class="grid">
+            <section class="card">
+              <header class="card-header">
+                <h2>Notatka</h2>
+              </header>
+              <div class="card-body note">
+                <pre>rodzic &gt; dziecko { właściwość: wartość; }
+
+div &gt; span { font-size: 14pt; color: green; }</pre>
+                <p>
+                  Różnica względem <code>div span</code>: tutaj zaznaczy się tylko <code>span</code> będący bezpośrednio w <code>div</code>.
+                  <code>span</code> w środku <code>p</code> już nie pasuje.
+                </p>
+              </div>
+            </section>
+
+            <section class="card" data-example-card>
+              <header class="card-header">
+                <h2>Przykład</h2>
+                <div class="actions">
+                  <div class="tabs" role="tablist" aria-label="Widok przykładu">
+                    <button class="tab" type="button" data-tab="preview" role="tab" aria-selected="true">
+                      Podgląd
+                    </button>
+                    <button class="tab" type="button" data-tab="code" role="tab" aria-selected="false">
+                      Kod
+                    </button>
+                  </div>
+                  <button class="btn" type="button" data-copy>Kopiuj kod</button>
+                </div>
+              </header>
+
+              <div class="card-body stage">
+                <div class="pane" data-pane="preview" data-active="true">
+                  <div class="preview"><iframe title="Podgląd przykładu" data-preview></iframe></div>
+                </div>
+                <div class="pane" data-pane="code" data-active="false">
+                  <div class="code">
+                    <div class="hint">Kod uruchamiany w podglądzie.</div>
+                    <pre><code data-code></code></pre>
+                  </div>
+                </div>
+
+                <template data-example>
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selektor dziecka — przykład</title>
+    <style>
+      body { background-color: #c0c0c0; font-family: Arial, sans-serif; padding: 16px; }
+      .panel { background: rgba(255,255,255,.92); border-radius: 12px; padding: 14px; border: 1px solid rgba(0,0,0,.12); }
+      div > span { font-size: 14pt; color: green; font-weight: 700; }
+      .muted { color: #4b5563; }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      Wybieramy się w podróż dookoła <span>świata</span>
+      <p class="muted">
+        Będziemy odwiedzali po kolei wszystkie <span>kontynenty</span>.
+        (Ten <code>span</code> jest w <code>p</code>, więc NIE jest bezpośrednim dzieckiem <code>div</code>.)
+      </p>
+    </div>
+  </body>
+</html>
+                </template>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
